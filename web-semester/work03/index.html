@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Походное снаряжение учебного лагеря</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Походное снаряжение учебного лагеря</h1>
+  <p>Страница посвящена снаряжению учебного похода. Здесь собраны фотографии
+     лагеря, палатки, рюкзака и устройства горелки, схема зон лагеря и три
+     таблицы с учебными данными. Каталог перечисляет вещи и их назначение,
+     сравнение показывает массу и объём основных предметов, а сводка
+     распределяет общий груз между участниками похода. Все изображения
+     хранятся локально в папке images, поэтому страница полностью работает
+     без доступа к сети.</p>
+  <p><img class="icon" src="images/icon.png" alt="" width="24" height="24">
+     <a href="#item-a">К строке каталога</a></p>
+
+  <section id="gallery" class="gallery">
+    <h2>Изображения снаряжения</h2>
+
+    <figure class="hero">
+      <img src="images/cover.jpg" alt="Учебный лагерь в сосновом лесу на закате"
+           width="800" height="450">
+      <figcaption>Рисунок 1 — общий вид учебного лагеря</figcaption>
+    </figure>
+
+    <p class="thumbs">
+      <a href="images/photo-1.jpg" title="Открыть крупное фото палатки">
+        <img src="images/photo-1.jpg" alt="Открыть крупное фото палатки"
+             width="320" height="210" loading="lazy"></a>
+      <a href="images/photo-2.jpg" title="Открыть крупное фото рюкзака">
+        <img src="images/photo-2.jpg" alt="Открыть крупное фото рюкзака"
+             width="320" height="210" loading="lazy"></a>
+    </p>
+
+    <img class="illustration" src="images/detail.jpg"
+         alt="Газовая горелка с синим пламенем и баллоном"
+         width="240" height="160" loading="lazy">
+    <p>Устройство горелки. Портативная газовая горелка — самый лёгкий предмет
+       кухонной зоны: её масса составляет всего 350 граммов. Конфорка
+       нагревает воду до кипения за несколько минут, а баллон закрепляется
+       сбоку, поэтому горелка устойчива на неровной площадке. Такой прибор
+       экономит время и топливо: по сравнению с костром он не требует
+       заготовки дров и не оставляет кострища на поляне. Детальное сравнение
+       массы и объёма всей кухонной группы приведено в таблице сравнения,
+       к которой ведёт левая зона схемы лагеря.</p>
+
+    <h3>Схема зон лагеря</h3>
+    <p>Схема делит лагерь на две зоны. Щелчок по левой зоне ведёт к таблице
+       сравнения массы и объёма, щелчок по правой — к сводке распределения
+       груза; переходить по зонам можно и клавишей Tab.</p>
+    <div class="map-scroll">
+      <img src="images/plan.svg" usemap="#plan"
+           alt="Схема зон лагеря: слева жилая зона, справа кухонная зона"
+           width="600" height="240">
+      <map name="plan">
+        <area shape="rect" coords="0,0,299,239" href="#compare"
+              alt="Перейти к сравнению массы и объёма">
+        <area shape="rect" coords="300,0,599,239" href="#summary"
+              alt="Перейти к распределению груза">
+      </map>
+    </div>
+  </section>
+
+  <section id="tables">
+    <h2>Таблицы снаряжения</h2>
+
+    <h3>Каталог вещей</h3>
+    <table id="catalog">
+      <caption>Таблица 1 — Вещи и назначение</caption>
+      <thead>
+        <tr>
+          <th scope="col">Вещь</th>
+          <th scope="col">Категория</th>
+          <th scope="col">Назначение</th>
+          <th scope="col">Масса, г</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr id="item-a">
+          <th scope="row">Палатка «Тайга-3»</th>
+          <td>Бивуак</td>
+          <td>Ночлег, укрытие от дождя и ветра</td>
+          <td>3400</td>
+        </tr>
+        <tr>
+          <th scope="row">Спальник «Сон-2»</th>
+          <td>Бивуак</td>
+          <td>Тепло во время ночного сна</td>
+          <td>1200</td>
+        </tr>
+        <tr>
+          <th scope="row">Рюкзак «Турс-70»</th>
+          <td>Транспорт</td>
+          <td>Переноска личных вещей и груза</td>
+          <td>1800</td>
+        </tr>
+        <tr>
+          <th scope="row">Горелка «Пламя»</th>
+          <td>Кухня</td>
+          <td>Приготовление пищи и кипячение воды</td>
+          <td>350</td>
+        </tr>
+        <tr>
+          <th scope="row">Котелок «Поход-2»</th>
+          <td>Кухня</td>
+          <td>Варка еды на двоих участников</td>
+          <td>280</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Сравнение массы и объёма</h3>
+    <table id="compare">
+      <caption>Таблица 2 — Сравнение основных предметов</caption>
+      <thead>
+        <tr>
+          <th rowspan="2" scope="col">Снаряжение</th>
+          <th colspan="2" scope="colgroup">Показатели</th>
+        </tr>
+        <tr>
+          <th scope="col">Масса, кг</th>
+          <th scope="col">Объём, л</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Палатка «Тайга-3»</th>
+          <td>3,4</td>
+          <td>12,0</td>
+        </tr>
+        <tr>
+          <th scope="row">Спальник «Сон-2»</th>
+          <td>1,2</td>
+          <td>6,5</td>
+        </tr>
+        <tr>
+          <th scope="row">Рюкзак «Турс-70»</th>
+          <td>1,8</td>
+          <td>8,0</td>
+        </tr>
+        <tr>
+          <th scope="row">Горелка «Пламя»</th>
+          <td>0,35</td>
+          <td>1,0</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Распределение груза по участникам</h3>
+    <div class="table-scroll">
+      <table id="summary" class="summary">
+        <caption>Таблица 3 — Груз участников похода, кг</caption>
+        <thead>
+          <tr>
+            <th scope="col">Участник</th>
+            <th scope="col">Общее снаряжение, кг</th>
+            <th scope="col">Личное снаряжение, кг</th>
+            <th scope="col">Всего, кг</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Анна</th>
+            <td>6,2</td>
+            <td>8,4</td>
+            <td>14,6</td>
+          </tr>
+          <tr>
+            <th scope="row">Борис</th>
+            <td>5,8</td>
+            <td>9,1</td>
+            <td>14,9</td>
+          </tr>
+          <tr>
+            <th scope="row">Вера</th>
+            <td>6,5</td>
+            <td>8,2</td>
+            <td>14,7</td>
+          </tr>
+          <tr>
+            <th scope="row">Глеб</th>
+            <td>6,0</td>
+            <td>8,8</td>
+            <td>14,8</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Итого</th>
+            <td>24,5</td>
+            <td>34,5</td>
+            <td>59,0</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <p>Итоговая строка проверена арифметически: общее снаряжение
+       6,2 + 5,8 + 6,5 + 6,0 = 24,5 кг, личное 8,4 + 9,1 + 8,2 + 8,8 =
+       34,5 кг, вместе 59,0 кг, что равно сумме значений столбца
+       «Всего».</p>
+  </section>
+</main>
+</body>
+</html>

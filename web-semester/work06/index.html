@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редактор объявления — вариант 7</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>Редактор объявления</h1>
+  <p class="lead">Статистика текста, черновик в локальном хранилище
+    и подготовка текста к публикации.</p>
+
+  <section>
+    <h2>Статистика текста</h2>
+    <label for="adText">Текст объявления</label>
+    <textarea id="adText" rows="6"
+      placeholder="Введите текст объявления…"></textarea>
+    <p id="stats" class="stats" role="status">
+      Символы: 0 · Слова: 0 · Непустые строки: 0
+    </p>
+  </section>
+
+  <section>
+    <h2>Черновик объявления</h2>
+    <p>Черновик сохраняется в локальном хранилище браузера
+      и восстанавливается при следующем открытии страницы.</p>
+    <button id="saveDraft" type="button">Сохранить черновик</button>
+    <button id="clearDraft" type="button">Удалить черновик</button>
+    <p id="draftStatus" class="status" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Подготовка к публикации</h2>
+    <p>Текст очищается: убираются пробелы по краям,
+      повторные пробелы сводятся к одному.</p>
+    <button id="prepare" type="button">Очистить пробелы</button>
+    <label for="cleanText">Текст для публикации</label>
+    <textarea id="cleanText" rows="5" readonly></textarea>
+    <button id="copyClean" type="button">Копировать</button>
+    <p id="copyStatus" class="status" role="status"></p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="400" viewBox="0 0 520 400">
+  <!-- бревенчатая стена -->
+  <rect width="520" height="400" fill="#c9a26e"/>
+  <g stroke="#a87e4e" stroke-width="6" fill="none">
+    <line x1="0" y1="40" x2="520" y2="40"/>
+    <line x1="0" y1="90" x2="520" y2="90"/>
+    <line x1="0" y1="140" x2="520" y2="140"/>
+    <line x1="0" y1="190" x2="520" y2="190"/>
+    <line x1="0" y1="240" x2="520" y2="240"/>
+    <line x1="0" y1="290" x2="520" y2="290"/>
+    <line x1="0" y1="340" x2="520" y2="340"/>
+  </g>
+  <!-- резной наличник -->
+  <rect x="150" y="90" width="220" height="220" fill="#f0dfc0" stroke="#8a6a3c" stroke-width="6"/>
+  <rect x="178" y="118" width="164" height="164" fill="#35483c"/>
+  <rect x="196" y="136" width="128" height="128" fill="#54765f"/>
+  <!-- резьба: верхний гребень -->
+  <path d="M150 90 Q260 20 370 90" fill="none" stroke="#8a6a3c" stroke-width="8"/>
+  <circle cx="260" cy="52" r="16" fill="none" stroke="#8a6a3c" stroke-width="6"/>
+  <circle cx="230" cy="66" r="8" fill="#8a6a3c"/>
+  <circle cx="290" cy="66" r="8" fill="#8a6a3c"/>
+  <!-- боковые завитки -->
+  <path d="M150 150 Q120 180 150 210" fill="none" stroke="#8a6a3c" stroke-width="6"/>
+  <path d="M370 150 Q400 180 370 210" fill="none" stroke="#8a6a3c" stroke-width="6"/>
+  <path d="M150 250 Q126 276 150 300" fill="none" stroke="#8a6a3c" stroke-width="6"/>
+  <path d="M370 250 Q394 276 370 300" fill="none" stroke="#8a6a3c" stroke-width="6"/>
+  <!-- переплёт -->
+  <line x1="260" y1="136" x2="260" y2="264" stroke="#f0dfc0" stroke-width="10"/>
+  <line x1="196" y1="200" x2="324" y2="200" stroke="#f0dfc0" stroke-width="10"/>
+  <!-- подоконная доска -->
+  <rect x="130" y="310" width="260" height="20" rx="6" fill="#e3cf9f" stroke="#8a6a3c" stroke-width="5"/>
+  <polygon points="200,330 216,344 200,358" fill="#8a6a3c"/>
+  <polygon points="320,330 304,344 320,358" fill="#8a6a3c"/>
+</svg>

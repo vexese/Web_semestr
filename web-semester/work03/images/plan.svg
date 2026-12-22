@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240">
+  <rect x="0" y="0" width="300" height="240" fill="#dcebf5"/>
+  <rect x="300" y="0" width="300" height="240" fill="#d9eee4"/>
+  <line x1="300" y1="8" x2="300" y2="232" stroke="#7a8a96" stroke-width="2" stroke-dasharray="8 6"/>
+  <line x1="20" y1="170" x2="280" y2="170" stroke="#39678d" stroke-width="3"/>
+  <line x1="320" y1="170" x2="580" y2="170" stroke="#4a7a58" stroke-width="3"/>
+  <polygon points="85,168 135,78 185,168" fill="#5b8db8" stroke="#39678d" stroke-width="4"/>
+  <polygon points="123,168 135,140 147,168" fill="#f4f1e9"/>
+  <line x1="135" y1="78" x2="135" y2="60" stroke="#39678d" stroke-width="3"/>
+  <circle cx="135" cy="52" r="8" fill="#e8b64c" stroke="#39678d" stroke-width="2"/>
+  <text x="52" y="200" font-size="24" font-family="Arial, sans-serif" fill="#1c3a52" font-weight="bold">Жилая зона</text>
+  <text x="52" y="226" font-size="15" font-family="Arial, sans-serif" fill="#39678d">сравнение груза</text>
+  <path d="M 435 150 q -14 -26 0 -44 q 4 14 14 18 q -2 -22 12 -34 q -2 18 8 26 q 12 12 4 34 z" fill="#e07b39" stroke="#b35a20" stroke-width="3"/>
+  <rect x="415" y="150" width="46" height="18" rx="4" fill="#6e6259" stroke="#4c443d" stroke-width="2"/>
+  <path d="M 415 150 q 23 14 46 0" fill="none" stroke="#4c443d" stroke-width="2"/>
+  <text x="352" y="200" font-size="24" font-family="Arial, sans-serif" fill="#23402c" font-weight="bold">Кухонная зона</text>
+  <text x="352" y="226" font-size="15" font-family="Arial, sans-serif" fill="#4a7a58">распределение груза</text>
+</svg>

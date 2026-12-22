@@ -1,0 +1,51 @@
+/* Вариант 7 «Редактор объявления» — оформление страницы */
+body {
+  font: 18px Arial, sans-serif;
+  margin: 24px;
+  color: #1d1f21;
+  background: #f0f2f5;
+}
+main {
+  max-width: 780px;
+  margin: auto;
+  background: #ffffff;
+  padding: 20px 32px 28px;
+  border: 1px solid #dfe3e8;
+  border-radius: 10px;
+}
+h1 { font-size: 26px; margin: 8px 0 4px; }
+.lead { color: #5c6470; margin-top: 0; }
+section { margin-top: 24px; padding-top: 18px; border-top: 1px solid #e6e9ee; }
+h2 { font-size: 20px; margin: 6px 0 10px; }
+p { line-height: 1.45; }
+label { display: block; margin: 12px 0 4px; font-weight: bold; }
+textarea, button { font: inherit; }
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 120px;
+  padding: 10px 12px;
+  border: 1px solid #b7bdc7;
+  border-radius: 6px;
+  resize: vertical;
+  background: #fff;
+}
+textarea[readonly] { background: #f6f8fa; color: #333; }
+button {
+  margin: 14px 8px 0 0;
+  padding: 9px 18px;
+  border: 1px solid #245fa8;
+  border-radius: 6px;
+  background: #e9f0fa;
+  color: #17324f;
+  cursor: pointer;
+}
+button:hover { background: #d7e5f6; }
+:focus-visible { outline: 3px solid #245fa8; outline-offset: 1px; }
+.stats { font-weight: bold; color: #17324f; margin: 12px 0 0; }
+.status { min-height: 24px; font-weight: bold; color: #245fa8; margin: 12px 0 0; }
+@media (max-width: 500px) {
+  body { margin: 10px; }
+  main { padding: 14px 16px 20px; }
+  button { width: 100%; margin: 10px 0 0; }
+}

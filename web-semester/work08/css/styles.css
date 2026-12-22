@@ -1,0 +1,408 @@
+/* ═══════════════════════════════════════════════════════════
+   Краеведческий музей «Наследие» — адаптивная вёрстка
+   Схема: база (мобильный) → @media 768 px → @media 1200 px
+   ═══════════════════════════════════════════════════════════ */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #2c2620;
+  background: #f5efe4;
+  line-height: 1.55;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: 16px;
+}
+
+/* ── Шапка: Flexbox, на мобильном столбик ── */
+.site-header { background: #2c2620; }
+
+.site-header__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 14px;
+}
+
+.logo {
+  color: #f5efe4;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+}
+
+.burger {
+  align-self: flex-start;
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  color: #f5efe4;
+  background: #8a4a2b;
+  border: 0;
+  border-radius: 0.45rem;
+}
+
+.main-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.main-nav__link {
+  color: #f0e6d8;
+  background: rgba(245, 239, 228, 0.08);
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.35rem;
+  text-decoration: none;
+}
+
+.main-nav__link:hover { background: rgba(245, 239, 228, 0.2); }
+.main-nav__link:focus-visible { outline: 3px solid #c9a227; }
+
+/* ── Hero: Flexbox column; фон-фото достраивается на десктопе ── */
+.hero {
+  background: linear-gradient(135deg, #2c2620, #4a5d52);
+  color: #f5efe4;
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: 40px;
+}
+
+.hero__tag {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d9b45b;
+}
+
+.hero__title {
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.hero__text {
+  margin: 0;
+  max-width: 60ch;
+}
+
+.hero__dates {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  background: #8a4a2b;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.45rem;
+  text-decoration: none;
+}
+
+.btn:hover { background: #733d22; }
+.btn:focus-visible { outline: 3px solid #c9a227; }
+
+/* ── Секции ── */
+.section { padding-block: 30px; }
+
+.section__title {
+  margin: 0 0 14px;
+  font-size: 1.35rem;
+}
+
+/* ── Выставки: Grid 1 → 2 → 3 колонки ── */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 14px;
+  background: #fffbf4;
+  border: 1px solid #e3d8c5;
+  border-radius: 10px;
+}
+
+.card__poster {
+  border-radius: 8px;
+  border: 1px solid #e3d8c5;
+}
+
+.card__title { margin: 0; font-size: 1.08rem; }
+
+.card__dates {
+  margin: 0;
+  color: #8a4a2b;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.card__desc {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #6b5f52;
+}
+
+/* фирменный приём: широкая карточка «Экспонат недели» на всю сетку */
+.card--wide { grid-column: 1 / -1; padding: 14px; }
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* обёртка с min-width: 0 даёт картинке сжиматься во flex-строке */
+.card__photo {
+  flex: 0 1 240px;
+  min-width: 0;
+}
+
+.card__img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #e3d8c5;
+}
+
+.card__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Билеты: Grid 1 → 3 колонки ── */
+.prices {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 16px;
+  background: #fffbf4;
+  border: 1px solid #e3d8c5;
+  border-radius: 10px;
+}
+
+.price__name { margin: 0; font-size: 1.02rem; }
+
+.price__value {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #8a4a2b;
+}
+
+.price__note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b5f52;
+}
+
+.tickets__note {
+  margin: 14px 0 0;
+  font-size: 0.92rem;
+  color: #6b5f52;
+}
+
+/* ── Часы работы: Grid-таблица «день / время» ──
+   на мобильном — обычные строки: день над временем ── */
+.hours__head {
+  display: none;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #2c2620;
+  font-weight: 700;
+}
+
+.hours__row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 10px;
+  border-bottom: 1px dashed #d8cbb4;
+}
+
+.hours__day { font-weight: 600; }
+.hours__time { color: #6b5f52; }
+
+.hours__note {
+  margin: 14px 0 0;
+  font-size: 0.92rem;
+  color: #6b5f52;
+}
+
+/* ── Как добраться: Flexbox, столбик на мобильном ── */
+.directions__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.directions__map {
+  min-width: 0;
+  background: #fffbf4;
+  border: 1px solid #e3d8c5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.directions__map img { width: 100%; }
+
+.directions__text p { margin: 8px 0; }
+.directions__text ul {
+  margin: 8px 0;
+  padding-left: 20px;
+  color: #6b5f52;
+}
+
+/* ── Подвал: Flexbox, столбик на мобильном ── */
+.site-footer {
+  margin-top: 20px;
+  background: #2c2620;
+  color: #f0e6d8;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 22px;
+}
+
+.site-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.95rem;
+}
+
+.site-footer__name { font-weight: 700; letter-spacing: 0.08em; }
+
+.site-footer__copy {
+  padding-block: 12px 18px;
+  font-size: 0.85rem;
+  opacity: 0.75;
+  border-top: 1px solid rgba(245, 239, 228, 0.15);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   2. Планшет: от 768 px
+   ═══════════════════════════════════════════════════════════ */
+@media (min-width: 768px) {
+  .site-header__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .burger { display: none; }
+
+  .main-nav {
+    flex-direction: row;
+    gap: 4px;
+  }
+
+  .hero__inner { padding-block: 56px; }
+  .hero__title { font-size: 2.1rem; }
+
+  .section { padding-block: 40px; }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .card__body {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .prices {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .hours__head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .hours__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .directions__inner {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .directions__map { flex: 0 1 380px; }
+  .directions__text { flex: 1; }
+
+  .site-footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   3. Десктоп: от 1200 px
+   ═══════════════════════════════════════════════════════════ */
+@media (min-width: 1200px) {
+  .container { padding-inline: 32px; }
+
+  .hero {
+    background-image:
+      linear-gradient(100deg, rgba(44, 38, 32, 0.72), rgba(44, 38, 32, 0.35)),
+      url("../images/hero.svg");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .hero__inner { padding-block: 84px; }
+  .hero__title { font-size: 2.5rem; max-width: 22ch; }
+  .hero__text { max-width: 55ch; }
+
+  .section { padding-block: 48px; }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .prices { gap: 20px; }
+}

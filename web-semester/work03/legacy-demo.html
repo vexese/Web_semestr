@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демонстрация устаревшей разметки (не входит в итоговую страницу)</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 24px auto;
+    max-width: 880px;
+    line-height: 1.55;
+    color: #243038;
+    padding: 0 16px;
+  }
+  h1 { text-align: center; color: #1c3a52; }
+  h2 { color: #b35a20; border-bottom: 2px solid #e0cdb9; padding-bottom: 4px; }
+  .demo {
+    border: 1px dashed #b0693c;
+    padding: 12px;
+    margin: 16px 0;
+    background: #fdf6ef;
+  }
+  code { background: #f0ede5; padding: 1px 5px; }
+  table.legend { border-collapse: collapse; margin-top: 10px; }
+  table.legend th, table.legend td {
+    border: 1px solid #789; padding: 6px 10px; text-align: left;
+  }
+  table.legend th { background: #e5eff7; }
+</style>
+</head>
+<body>
+<h1>Демонстрация устаревшей разметки</h1>
+<p>Этот файл не входит в итоговую страницу и подготовлен только для
+   сравнения: два фрагмента ниже используют оформительские атрибуты
+   HTML 4.01. Под каждым фрагментом подписаны свойства CSS, которые
+   применяются в итоговом файле style.css вместо них.</p>
+
+<h2>Фрагмент 1 — атрибуты align и border у img</h2>
+<div class="demo">
+  <img src="images/detail.jpg" alt="Газовая горелка" align="left" border="2"
+       width="240" height="160">
+  <p>Изображение прижато к левому краю атрибутом
+     <code>align="left"</code> и обведено рамкой толщиной 2 пикселя
+     атрибутом <code>border="2"</code>. Текст абзаца обтекает его справа,
+     однако отступ между картинкой и текстом отсутствует, поэтому буквы
+     прилипают к рамке.</p>
+</div>
+<p>CSS-эквивалент из style.css:
+   <code>.illustration { float: left; margin: 0 1rem 1rem 0;
+   border: 2px solid #456; }</code>. Свойство float заменяет align,
+   border задаёт толщину, цвет и стиль рамки, а margin добавляет
+   управляемый отступ, которого старый синтаксис не даёт.</p>
+
+<h2>Фрагмент 2 — атрибуты border, cellpadding, cellspacing, align,
+    background у table</h2>
+<div class="demo">
+  <table border="1" cellpadding="8" cellspacing="4" align="center"
+         background="images/table-pattern.png">
+    <tr><th>Вещь</th><th>Масса, г</th></tr>
+    <tr><td>Палатка «Тайга-3»</td><td>3400</td></tr>
+    <tr><td>Горелка «Пламя»</td><td>350</td></tr>
+  </table>
+</div>
+<p>CSS-эквиваленты из style.css:
+   <code>table { margin-inline: auto; border-collapse: collapse;
+   background-image: url("images/table-pattern.png"); }</code> и
+   <code>th, td { border: 1px solid #789; padding: 8px 10px; }</code>.
+   Положение таблицы задаёт margin-inline, единые границы всех ячеек —
+   border-collapse, внутренний отступ — padding, фоновый рисунок —
+   background-image.</p>
+
+<h2>Сводка замен</h2>
+<table class="legend">
+  <caption>Старые атрибуты и их современные замены</caption>
+  <thead>
+    <tr>
+      <th scope="col">Старый атрибут</th>
+      <th scope="col">CSS-эквивалент</th>
+      <th scope="col">Ограничение старого синтаксиса</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>img align="left"</td>
+      <td>float: left; margin</td>
+      <td>Не задаёт отступ до текста, обтекание нельзя отключить выборочно</td>
+    </tr>
+    <tr>
+      <td>img border="2"</td>
+      <td>border: 2px solid #456</td>
+      <td>Только толщина: цвет и стиль рамки изменить нельзя</td>
+    </tr>
+    <tr>
+      <td>table align="center"</td>
+      <td>margin-inline: auto</td>
+      <td>Атрибут не входит в HTML5, положение полями не контролируется</td>
+    </tr>
+    <tr>
+      <td>table border="1"</td>
+      <td>border-collapse: collapse; border у th, td</td>
+      <td>Границы таблицы и ячеек рисуются раздельно, рамка выглядит двойной</td>
+    </tr>
+    <tr>
+      <td>table cellpadding="8"</td>
+      <td>padding: 8px 10px у th, td</td>
+      <td>Один отступ на все стороны, настройка по сторонам невозможна</td>
+    </tr>
+    <tr>
+      <td>table cellspacing="4"</td>
+      <td>border-spacing: 4px</td>
+      <td>Не действует при border-collapse: collapse, расщепляет границы</td>
+    </tr>
+    <tr>
+      <td>table background="..."</td>
+      <td>background-image; background-size</td>
+      <td>Нестандартный атрибут, не управляет повторением и размером рисунка</td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>

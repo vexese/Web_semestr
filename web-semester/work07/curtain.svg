@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" role="img">
+  <title>Занавес: левая и правая половины расходятся от центра, открывая звезду, и смыкаются</title>
+  <style>
+    /* Движутся только группы половин занавеса; сцена, звезда и портал неподвижны.
+       Цикл 6 с: закрыто (0–10 %), раскрытие (10–45 %), пауза (45–60 %),
+       закрытие (60–92 %), пауза (92–100 %). */
+    .half-l { animation: openL 6s ease-in-out infinite; }
+    .half-r { animation: openR 6s ease-in-out infinite; }
+    @keyframes openL {
+      0%, 10%   { transform: translateX(0); }
+      45%, 60%  { transform: translateX(-72px); }
+      92%, 100% { transform: translateX(0); }
+    }
+    @keyframes openR {
+      0%, 10%   { transform: translateX(0); }
+      45%, 60%  { transform: translateX(72px); }
+      92%, 100% { transform: translateX(0); }
+    }
+    /* Уменьшенное движение: занавес неподвижен и раскрыт — звезда видна,
+       смысл рисунка сохраняется. */
+    @media (prefers-reduced-motion: reduce) {
+      .half-l, .half-r { animation: none; }
+      .half-l { transform: translateX(-72px); }
+      .half-r { transform: translateX(72px); }
+    }
+  </style>
+
+  <!-- стена-портал -->
+  <rect x="0" y="0" width="240" height="140" rx="10" fill="#264563"/>
+
+  <defs>
+    <clipPath id="scene">
+      <rect x="30" y="22" width="180" height="96" rx="6"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#scene)">
+    <!-- неподвижная сцена -->
+    <rect x="30" y="22" width="180" height="96" fill="#1d1832"/>
+    <rect x="30" y="100" width="180" height="18" fill="#322b52"/>
+    <circle cx="120" cy="62" r="24" fill="#ffdf92" opacity="0.12"/>
+    <polygon fill="#ffdf92" points="120.0,44.0 124.2,56.2 137.1,56.4 126.8,64.2 130.6,76.6 120.0,69.2 109.4,76.6 113.2,64.2 102.9,56.4 115.8,56.2"/>
+
+    <!-- левая половина занавеса -->
+    <g class="half-l">
+      <rect x="30" y="22" width="90" height="96" fill="#b23a48"/>
+      <path d="M52 26 Q47 70 53 118" fill="none" stroke="#8c2f39" stroke-width="5" opacity="0.5"/>
+      <path d="M78 26 Q74 70 80 118" fill="none" stroke="#8c2f39" stroke-width="4" opacity="0.4"/>
+      <path d="M102 26 Q99 70 104 118" fill="none" stroke="#8c2f39" stroke-width="4" opacity="0.4"/>
+    </g>
+
+    <!-- правая половина занавеса (на 0,5 заходит за стык, чтобы
+         при закрытии звезда не просвечивала по линии соединения) -->
+    <g class="half-r">
+      <rect x="119.5" y="22" width="90.5" height="96" fill="#b23a48"/>
+      <path d="M138 26 Q135 70 140 118" fill="none" stroke="#8c2f39" stroke-width="4" opacity="0.4"/>
+      <path d="M162 26 Q158 70 164 118" fill="none" stroke="#8c2f39" stroke-width="4" opacity="0.4"/>
+      <path d="M188 26 Q184 70 190 118" fill="none" stroke="#8c2f39" stroke-width="5" opacity="0.5"/>
+    </g>
+
+    <!-- неподвижная гардинка сверху -->
+    <path fill="#8c2f39" d="M30 22 H210 V40 Q202.5 48 195 40 Q187.5 48 180 40 Q172.5 48 165 40 Q157.5 48 150 40 Q142.5 48 135 40 Q127.5 48 120 40 Q112.5 48 105 40 Q97.5 48 90 40 Q82.5 48 75 40 Q67.5 48 60 40 Q52.5 48 45 40 Q37.5 48 30 40 Z"/>
+  </g>
+</svg>

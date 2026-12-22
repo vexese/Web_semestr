@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9c489"/>
+      <stop offset="1" stop-color="#c77b52"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="500" fill="url(#sky)"/>
+  <circle cx="1180" cy="140" r="72" fill="#f6e3b5" opacity="0.85"/>
+
+  <!-- деревья по бокам -->
+  <circle cx="150" cy="330" r="90" fill="#4a5d52"/>
+  <circle cx="250" cy="360" r="70" fill="#3e5243"/>
+  <circle cx="1450" cy="330" r="95" fill="#4a5d52"/>
+  <circle cx="1340" cy="360" r="70" fill="#3e5243"/>
+  <rect x="138" y="400" width="26" height="60" fill="#5a4636"/>
+  <rect x="1436" y="400" width="26" height="60" fill="#5a4636"/>
+
+  <!-- земля -->
+  <rect y="388" width="1600" height="112" fill="#6a5140"/>
+  <rect y="388" width="1600" height="10" fill="#5a4636"/>
+
+  <!-- здание музея с колоннами -->
+  <polygon points="530,222 800,148 1070,222" fill="#e6d3ae"/>
+  <rect x="544" y="216" width="512" height="14" fill="#d9c29a"/>
+  <rect x="560" y="230" width="26" height="146" fill="#f0e2c8"/>
+  <rect x="652" y="230" width="26" height="146" fill="#f0e2c8"/>
+  <rect x="744" y="230" width="26" height="146" fill="#f0e2c8"/>
+  <rect x="836" y="230" width="26" height="146" fill="#f0e2c8"/>
+  <rect x="928" y="230" width="26" height="146" fill="#f0e2c8"/>
+  <rect x="1014" y="230" width="26" height="146" fill="#f0e2c8"/>
+  <rect x="556" y="222" width="28" height="10" fill="#d9c29a"/>
+  <rect x="648" y="222" width="28" height="10" fill="#d9c29a"/>
+  <rect x="740" y="222" width="28" height="10" fill="#d9c29a"/>
+  <rect x="832" y="222" width="28" height="10" fill="#d9c29a"/>
+  <rect x="924" y="222" width="28" height="10" fill="#d9c29a"/>
+  <rect x="1010" y="222" width="28" height="10" fill="#d9c29a"/>
+  <rect x="556" y="366" width="28" height="10" fill="#d9c29a"/>
+  <rect x="648" y="366" width="28" height="10" fill="#d9c29a"/>
+  <rect x="740" y="366" width="28" height="10" fill="#d9c29a"/>
+  <rect x="832" y="366" width="28" height="10" fill="#d9c29a"/>
+  <rect x="924" y="366" width="28" height="10" fill="#d9c29a"/>
+  <rect x="1010" y="366" width="28" height="10" fill="#d9c29a"/>
+  <rect x="560" y="252" width="26" height="10" fill="#d9c29a"/>
+  <rect x="652" y="252" width="26" height="10" fill="#d9c29a"/>
+  <rect x="744" y="252" width="26" height="10" fill="#d9c29a"/>
+  <rect x="836" y="252" width="26" height="10" fill="#d9c29a"/>
+  <rect x="928" y="252" width="26" height="10" fill="#d9c29a"/>
+  <rect x="1014" y="252" width="26" height="10" fill="#d9c29a"/>
+  <rect x="548" y="376" width="504" height="14" fill="#e6d3ae"/>
+  <rect x="534" y="390" width="532" height="14" fill="#8a7360"/>
+  <rect x="520" y="404" width="560" height="16" fill="#9c8470"/>
+  <rect x="768" y="288" width="64" height="88" fill="#4a3527"/>
+  <circle cx="800" cy="196" r="26" fill="#c9a227"/>
+</svg>

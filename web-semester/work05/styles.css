@@ -1,0 +1,190 @@
+/* Практическая работа по CSS, вариант 7 «Школьная столовая».
+   Внешний файл стилей: базовые настройки, таблица, карточки,
+   меню Flexbox, сетка карточек Grid, форма и медиазапросы. */
+
+:root {
+  --accent: #b45309;        /* тёплый янтарный — ссылки, кнопка, маркеры */
+  --accent-dark: #92400e;   /* фон шапки таблицы и кнопки при наведении */
+  --text: #33302b;          /* тёмный тёплый текст */
+  --border: #e3d5bf;        /* рамки таблицы и карточек */
+  --bg-soft: #fdf9f3;       /* светлый тёплый фон страницы */
+  --bg-header: #fef3c7;     /* фон шапки сайта */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg-soft);
+}
+
+.container {
+  width: min(100% - 2rem, 1100px);
+  margin-inline: auto;
+}
+
+.site-header { padding: 2rem 0; background: var(--bg-header); }
+
+section { margin-block: 2rem; }
+
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 2rem; margin: 0 0 1rem; }
+h2 { font-size: 1.5rem; margin: 0 0 1rem; }
+h3 { font-size: 1.15rem; margin: .8rem 0 .4rem; }
+
+p { margin: 0 0 1rem; }
+.intro { font-size: 1.125rem; max-width: 65ch; }
+
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* ── Список принципов: маркер акцентного цвета ── */
+.features { padding-left: 1.25rem; }
+.features li { margin-bottom: .4rem; }
+.features li::marker { color: var(--accent); }
+
+/* ── Меню во Flexbox: пункты в ряд с переносом ── */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu a { display: inline-block; padding: .5rem; font-weight: 700; }
+
+/* ── Таблица меню: рамки, padding, фон заголовка, чередование,
+      hover и выравнивание чисел вправо ── */
+.table-scroll { overflow-x: auto; }
+table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  background: white;
+}
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: .5rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: .75rem;
+  text-align: left;
+}
+thead { background: var(--accent-dark); color: white; }
+tbody tr:nth-child(even) { background: #faf3e8; }
+tbody tr:hover { background: #f3e3c8; }
+.number { text-align: right; }
+
+/* Специальное требование 1: блюдо «Рекомендуем» с классом recommended */
+tr.recommended { background: var(--bg-header); }
+tr.recommended:hover { background: #fde68a; }
+.mark {
+  display: inline-block;
+  margin-left: .5rem;
+  padding: .1rem .5rem;
+  border-radius: .4rem;
+  background: var(--accent);
+  color: white;
+  font-size: .8rem;
+  white-space: nowrap;
+}
+
+/* ── Карточки блюд: Grid, единые рамки и радиусы ── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.card {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: .8rem;
+  background: white;
+  box-shadow: 0 4px 14px rgb(0 0 0 / .08);
+}
+figure { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+
+/* Специальное требование 2: рамка 1 / 1 и кадрирование cover */
+.card__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: .6rem;
+}
+figcaption {
+  margin-top: .5rem;
+  font-size: .9rem;
+  color: #6b6254;
+}
+.card p { overflow-wrap: anywhere; }
+
+/* ── Учебная форма заказа ── */
+.contact-form {
+  max-width: 600px;
+  padding: 1.25rem;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: .8rem;
+}
+.field { margin-bottom: 1rem; }
+label { display: block; margin-bottom: .3rem; }
+
+input, select, textarea, button { font: inherit; }
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  padding: .65rem;
+  color: var(--text);
+  background: white;
+  border: 1px solid #a89a83;
+  border-radius: .4rem;
+}
+textarea { resize: vertical; }
+
+.button {
+  padding: .65rem 1rem;
+  border: 0;
+  border-radius: .4rem;
+  color: white;
+  background: var(--accent);
+  cursor: pointer;
+  transition: background-color .15s;
+}
+.button:hover { background: var(--accent-dark); }
+.button:disabled { cursor: not-allowed; opacity: .6; }
+
+/* Видимый фокус с клавиатуры для всех интерактивных элементов */
+:focus-visible {
+  outline: 3px solid #a16207;
+  outline-offset: 3px;
+}
+
+footer {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+footer p { font-size: .9rem; color: #6b6254; }
+
+/* ── Адаптивность: 3 колонки -> 2 (до 900px) -> 1 (до 700px) ── */
+@media (max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .cards { grid-template-columns: 1fr; }
+  h1 { font-size: 1.6rem; }
+  .site-header { padding-block: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}

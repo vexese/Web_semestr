@@ -1,0 +1,71 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f7fafa;
+  color: #1a2b36;
+}
+
+header {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 16px 8px;
+}
+header h1 { margin: 0 0 6px; color: #14424e; font-size: 30px; }
+header .sub { margin: 0; color: #50636e; font-size: 15px; }
+
+main.grid {
+  max-width: 1000px;
+  margin: 20px auto 28px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+a.card {
+  display: block;
+  padding: 16px;
+  border: 1px solid #c9d8dd;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #1a2b36;
+  background: #ffffff;
+}
+a.card:hover { border-color: #1b6b7a; box-shadow: 0 2px 6px rgba(20, 66, 78, 0.15); }
+a.card h2 { margin: 0 0 6px; font-size: 18px; color: #1b6b7a; }
+a.card .theme { margin: 0 0 8px; font-weight: bold; color: #14424e; }
+a.card p { margin: 0; font-size: 14px; line-height: 1.45; color: #33454f; }
+
+footer {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 10px 16px 30px;
+  color: #50636e;
+  font-size: 14px;
+  border-top: 1px solid #dbe7ea;
+}
+footer a { color: #1b6b7a; }
+
+/* страница работы 1 */
+.work { max-width: 860px; margin: 0 auto; padding: 24px 16px 40px; }
+.work h1 { color: #14424e; font-size: 26px; }
+.work h2 { color: #1b6b7a; font-size: 20px; margin-top: 26px; }
+.work .author { color: #50636e; margin-top: -8px; }
+.work table { border-collapse: collapse; width: 100%; margin: 14px 0; background: #fff; }
+.work th, .work td {
+  border: 1px solid #c9d8dd;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 14px;
+}
+.work th { background: #1b6b7a; color: #ffffff; }
+.work caption { caption-side: bottom; padding-top: 6px; color: #50636e; font-size: 13px; }
+.work li { margin-bottom: 8px; line-height: 1.5; }
+.back { display: inline-block; margin-bottom: 14px; color: #1b6b7a; }
+.doc-link { margin-top: 18px; }
+.doc-link a { color: #1b6b7a; font-weight: bold; }
+
+@media (max-width: 600px) {
+  main.grid { grid-template-columns: 1fr; }
+  body { font-size: 15px; }
+}

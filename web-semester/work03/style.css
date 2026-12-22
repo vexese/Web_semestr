@@ -1,0 +1,105 @@
+/* style.css — оформление страницы «Походное снаряжение», вариант 7.
+   Все оформительские атрибуты заменены свойствами CSS. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 920px;
+  padding: 16px 20px 40px;
+  background-color: #fbfaf6;
+  color: #243038;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.55;
+}
+
+h1 {
+  font-size: 1.7rem;
+  text-align: center;
+  color: #1c3a52;
+  margin: 8px 0 12px;
+}
+
+h2 {
+  font-size: 1.3rem;
+  color: #1c3a52;
+  border-bottom: 2px solid #d5d0c8;
+  padding-bottom: 4px;
+  clear: both;
+}
+
+h3 {
+  font-size: 1.1rem;
+  color: #23402c;
+  clear: both;
+}
+
+/* Декоративная иконка: смыслового alt не имеет */
+.icon { vertical-align: text-bottom; margin-right: 6px; }
+
+/* Главное изображение с подписью, без растяжения */
+.hero { margin: 16px 0; }
+.hero img { max-width: 100%; height: auto; display: block; }
+figcaption {
+  text-align: center;
+  color: #55606a;
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+/* Декоративный фон секции; тёмный текст сохраняет читаемость */
+.gallery {
+  background-image: url("images/pattern.png");
+  background-size: cover;
+  padding: 1.25rem;
+  border: 1px solid #cfd8c8;
+}
+
+/* Миниатюры-ссылки на крупные файлы */
+.thumbs { margin: 12px 0 0; }
+.thumbs a { margin-right: 12px; }
+.thumbs img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #9aa6b2;
+}
+.thumbs a:hover img { border-color: #456; }
+
+/* Обтекание и рамка изображения-детали (замена align и border) */
+.illustration {
+  float: left;
+  margin: 4px 1rem 1rem 0;
+  border: 2px solid #456;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Карта изображений: фиксированный размер, прокрутка на узких экранах.
+   Карте НЕ задаются max-width и height:auto, чтобы не сместить координаты. */
+.map-scroll { overflow-x: auto; }
+.map-scroll img { display: block; }
+
+/* Таблицы: положение, границы и отступы вместо cellpadding и align */
+table {
+  margin-inline: auto;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+th, td {
+  border: 1px solid #789;
+  padding: 8px 10px;
+}
+thead th { background-color: #e5eff7; }
+caption { font-weight: bold; padding-bottom: 6px; }
+
+/* Сводка: фоновый рисунок таблицы и прокрутка в узком окне */
+.table-scroll { overflow-x: auto; }
+.summary {
+  min-width: 34rem;
+  background-image: url("images/table-pattern.png");
+}
+.summary th, .summary td {
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid #789;
+  padding: .5rem;
+}
+tfoot { font-weight: bold; }

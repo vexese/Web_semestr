@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480">
+  <rect width="720" height="480" fill="#f2ead6"/>
+  <!-- кварталы -->
+  <g fill="#e0d2b8">
+    <rect x="40" y="40" width="180" height="120"/>
+    <rect x="260" y="40" width="150" height="120"/>
+    <rect x="470" y="40" width="210" height="120"/>
+    <rect x="40" y="220" width="150" height="110"/>
+    <rect x="260" y="220" width="150" height="110"/>
+    <rect x="470" y="220" width="210" height="110"/>
+    <rect x="40" y="380" width="370" height="60"/>
+    <rect x="470" y="380" width="210" height="60"/>
+  </g>
+  <!-- улицы -->
+  <rect x="240" y="0" width="14" height="480" fill="#fdf9ee"/>
+  <rect x="450" y="0" width="14" height="480" fill="#fdf9ee"/>
+  <rect x="0" y="180" width="720" height="18" fill="#fdf9ee"/>
+  <rect x="0" y="348" width="720" height="18" fill="#fdf9ee"/>
+  <rect x="254" y="0" width="4" height="480" fill="#e8b96f"/>
+  <!-- парк -->
+  <rect x="470" y="220" width="210" height="110" fill="#b9c99a"/>
+  <circle cx="520" cy="260" r="18" fill="#8aa86b"/>
+  <circle cx="570" cy="290" r="20" fill="#8aa86b"/>
+  <circle cx="630" cy="255" r="17" fill="#8aa86b"/>
+  <!-- река -->
+  <path d="M0 440 Q180 400 360 430 T720 415" fill="none" stroke="#a9c3cf" stroke-width="26" stroke-linecap="round"/>
+  <!-- ориентир: метка музея -->
+  <circle cx="335" cy="250" r="16" fill="#b23a2f"/>
+  <polygon points="335,234 335,214 323,228" fill="#b23a2f"/>
+  <rect x="368" y="222" width="230" height="42" rx="8" fill="#2c2620"/>
+  <text x="384" y="250" font-family="Arial, sans-serif" font-size="22" fill="#f5efe4">Музей «Наследие»</text>
+  <!-- север -->
+  <g transform="translate(660 40)">
+    <circle r="24" fill="#fdf9ee" stroke="#2c2620" stroke-width="3"/>
+    <polygon points="0,-16 8,10 0,4 -8,10" fill="#2c2620"/>
+    <text x="-9" y="52" font-family="Arial, sans-serif" font-size="20" fill="#2c2620">С</text>
+  </g>
+</svg>

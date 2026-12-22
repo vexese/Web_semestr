@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 90" role="img">
+  <title>Билет: прямоугольник, пунктирная линия отрыва и кружок</title>
+  <!-- корпус билета -->
+  <rect x="10" y="15" width="160" height="60" rx="8"
+        fill="#ffdf92" stroke="#264563" stroke-width="3"/>
+  <!-- пунктирная линия отрыва -->
+  <line x1="128" y1="16" x2="128" y2="74"
+        stroke="#264563" stroke-width="2" stroke-dasharray="6 5"/>
+  <!-- кружок на корешке -->
+  <circle cx="152" cy="45" r="11" fill="#bd5325"/>
+  <!-- строки текста на основной части -->
+  <line x1="26" y1="33" x2="104" y2="33"
+        stroke="#264563" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <line x1="26" y1="45" x2="92" y2="45"
+        stroke="#264563" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+  <line x1="26" y1="56" x2="98" y2="56"
+        stroke="#264563" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+</svg>

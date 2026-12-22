@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вариант 7 — полный отклик с портфолио (сложная форма)</title>
+<style>
+body { font-family: Arial, sans-serif; background: #eef1f5; margin: 0; padding: 24px; }
+.card { background: #fff; border-radius: 10px; padding: 24px 28px;
+        max-width: 600px; margin: 0 auto; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+h1 { font-size: 20px; margin: 0 0 6px; }
+.sub { color: #445566; font-size: 13.5px; margin: 0 0 10px; }
+.hint { color: #66707a; font-size: 13px; margin: 0 0 14px; }
+.crumbs { font-size: 13px; margin: 0 0 12px; }
+.crumbs a { color: #1a73e8; text-decoration: none; }
+fieldset { border: 1px solid #d5dae1; border-radius: 8px; margin: 14px 0; padding: 10px 14px; }
+legend { font-size: 13px; color: #445566; padding: 0 6px; }
+label { display: block; font-size: 14px; margin: 12px 0 4px; font-weight: bold; }
+.req::after { content: " *"; color: #d93025; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  width: 100%; box-sizing: border-box; padding: 9px 10px; font-size: 14px;
+  border: 1px solid #c6ccd4; border-radius: 6px; background: #fff; }
+input:focus, textarea:focus { outline: none; border-color: #1a73e8; }
+.invalid { border-color: #d93025 !important; background: #fdf3f2; }
+fieldset.invalid { border-color: #d93025; background: #fdf3f2; }
+.error { color: #d93025; font-size: 12.5px; display: block; margin-top: 3px; }
+.radio-line { font-size: 14px; margin: 4px 0; font-weight: normal; }
+.radio-line input { width: auto; margin-right: 6px; }
+.agree { display: flex; gap: 8px; align-items: flex-start;
+         font-size: 13.5px; margin: 14px 0 0; font-weight: normal; }
+.agree input { width: auto; margin-top: 2px; }
+.counter { color: #66707a; font-size: 12px; text-align: right; display: block; }
+button { margin-top: 14px; background: #1a73e8; color: #fff; border: 0;
+         border-radius: 6px; padding: 10px 26px; font-size: 14px; cursor: pointer; }
+button:hover { background: #1765cc; }
+.summary { margin-top: 16px; background: #fce8e6; border: 1px solid #f5c6c0;
+           color: #a50e0e; border-radius: 8px; padding: 12px 16px;
+           font-size: 13.5px; display: none; }
+.success { margin-top: 16px; background: #e6f4ea; color: #137333;
+           border: 1px solid #b7dfc2; border-radius: 8px;
+           padding: 12px 16px; font-size: 13.5px; display: none; }
+.success p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="card">
+  <p class="crumbs"><a href="index.html">&larr; Меню работ</a></p>
+  <h1>Полный отклик с портфолио</h1>
+  <p class="sub">Кадровый портал «Работа рядом». Подробная анкета соискателя —
+     сложная форма.</p>
+  <p class="hint">Поля, отмеченные звёздочкой *, обязательны. Остальные
+     поля проверяются, только если они заполнены.</p>
+
+  <form id="fullReply" novalidate>
+    <label class="req" for="fio">ФИО</label>
+    <input id="fio" name="fio" type="text" required minlength="3"
+           placeholder="Смирнова Ольга Игоревна">
+    <span class="error" id="err-fio"></span>
+
+    <label class="req" for="email">Электронная почта</label>
+    <input id="email" name="email" type="email" required
+           placeholder="olga@example.ru" title="Например: olga@example.ru">
+    <span class="error" id="err-email"></span>
+
+    <label class="req" for="phone">Телефон</label>
+    <input id="phone" name="phone" type="tel" required
+           pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
+           placeholder="+7 (912) 345-67-89"
+           title="Формат: +7 (912) 345-67-89">
+    <span class="error" id="err-phone"></span>
+
+    <label class="req" for="birth">Дата рождения</label>
+    <input id="birth" name="birth" type="date" required
+           title="Дата рождения не может быть позже сегодняшней">
+    <span class="error" id="err-birth"></span>
+
+    <label for="city">Город</label>
+    <input id="city" name="city" type="text" list="cities"
+           placeholder="Начните вводить, например Йош…"
+           title="Выберите город из списка или впишите свой">
+    <datalist id="cities">
+      <option value="Йошкар-Ола"></option>
+      <option value="Москва"></option>
+      <option value="Санкт-Петербург"></option>
+      <option value="Казань"></option>
+      <option value="Чебоксары"></option>
+      <option value="Нижний Новгород"></option>
+    </datalist>
+    <span class="error" id="err-city"></span>
+
+    <label class="req" for="salary">Желаемая зарплата, ₽ в месяц</label>
+    <input id="salary" name="salary" type="number" required
+           min="100" max="10000" step="50"
+           placeholder="Например: 1500"
+           title="От 100 до 10 000 ₽, значение кратно 50">
+    <span class="error" id="err-salary"></span>
+
+    <label class="req" for="portfolio">Ссылка на портфолио</label>
+    <input id="portfolio" name="portfolio" type="url" required
+           placeholder="https://portfolio.example.ru"
+           title="Полный адрес, начиная с http:// или https://">
+    <span class="error" id="err-portfolio"></span>
+
+    <label for="github">Ссылка на GitHub (необязательно)</label>
+    <input id="github" name="github" type="url"
+           placeholder="https://github.com/username"
+           title="Полный адрес, начиная с http:// или https://">
+    <span class="error" id="err-github"></span>
+
+    <label for="resume">Резюме (PDF или DOC, до 5 МБ) — необязательно</label>
+    <input id="resume" name="resume" type="file" accept=".pdf,.doc">
+    <span class="error" id="err-resume"></span>
+
+    <fieldset id="skillsBox">
+      <legend>Ключевые навыки — отметьте минимум три</legend>
+      <label class="radio-line">
+        <input type="checkbox" name="skills" value="HTML и CSS"> HTML и CSS
+      </label>
+      <label class="radio-line">
+        <input type="checkbox" name="skills" value="JavaScript"> JavaScript
+      </label>
+      <label class="radio-line">
+        <input type="checkbox" name="skills" value="Python"> Python
+      </label>
+      <label class="radio-line">
+        <input type="checkbox" name="skills" value="SQL и базы данных"> SQL и базы данных
+      </label>
+      <label class="radio-line">
+        <input type="checkbox" name="skills" value="Git"> Git
+      </label>
+      <label class="radio-line">
+        <input type="checkbox" name="skills" value="Работа с клиентами"> Работа с клиентами
+      </label>
+    </fieldset>
+    <span class="error" id="err-skills"></span>
+
+    <label class="req" for="letter">Мотивационное письмо</label>
+    <textarea id="letter" name="letter" rows="5" required
+              minlength="100" maxlength="1000"
+              placeholder="Почему вы подходите для этой работы (от 100 до 1000 символов)"></textarea>
+    <span class="counter" id="counter">Осталось символов: 1000</span>
+    <span class="error" id="err-letter"></span>
+
+    <label class="agree req">
+      <input type="checkbox" id="agree" name="agree" required>
+      Согласен на обработку персональных данных
+    </label>
+    <span class="error" id="err-agree"></span>
+
+    <button type="submit">Отправить анкету</button>
+
+    <div class="summary" id="summary">
+      <b>Анкета не отправлена. Исправьте ошибки:</b>
+      <ul id="summaryList" style="margin:6px 0 0;padding-left:20px;"></ul>
+    </div>
+    <div class="success" id="success"></div>
+  </form>
+</div>
+
+<script>
+"use strict";
+// Объект form даёт доступ к полям по значению атрибута name
+var form = document.getElementById("fullReply");
+
+// Дата рождения не может быть в будущем: ограничение max подставляет сценарий
+var today = new Date().toISOString().slice(0, 10);
+form.elements.birth.max = today;
+
+// Правила для полей, проверяемых стандартными свойствами объекта validity
+var rules = [
+  { el: form.elements.fio, err: "err-fio",
+    msg: { valueMissing: "Введите фамилию и имя." } },
+  { el: form.elements.email, err: "err-email",
+    msg: { valueMissing: "Укажите e-mail.",
+           typeMismatch: "Неверный формат e-mail, пример: olga@example.ru." } },
+  { el: form.elements.phone, err: "err-phone",
+    msg: { valueMissing: "Введите телефон.",
+           patternMismatch: "Формат: +7 (912) 345-67-89." } },
+  { el: form.elements.birth, err: "err-birth",
+    msg: { valueMissing: "Укажите дату рождения.",
+           rangeOverflow: "Дата рождения не может быть позже сегодняшней." } },
+  { el: form.elements.salary, err: "err-salary",
+    msg: { valueMissing: "Укажите желаемую зарплату.",
+           rangeUnderflow: "Минимальная зарплата — 100 ₽.",
+           rangeOverflow: "Максимальная зарплата — 10 000 ₽.",
+           stepMismatch: "Зарплата указывается с шагом 50: 100, 150, 200 …" } },
+  { el: form.elements.portfolio, err: "err-portfolio",
+    msg: { valueMissing: "Вставьте ссылку на портфолио.",
+           typeMismatch: "Неверный адрес: он должен начинаться с http:// или https://." } },
+  { el: form.elements.github, err: "err-github",
+    msg: { typeMismatch: "Неверный адрес: он должен начинаться с http:// или https://." } },
+  { el: form.elements.letter, err: "err-letter",
+    msg: { valueMissing: "Напишите мотивационное письмо.",
+           tooShort: "В письме должно быть не меньше 100 символов." } },
+  { el: form.elements.agree, err: "err-agree",
+    msg: { valueMissing: "Без согласия анкета не может быть отправлена." } }
+];
+
+// Проверка одного поля: показывает текст ошибки или очищает строку
+function checkField(rule) {
+  var span = document.getElementById(rule.err);
+  var key = null, k;
+  for (k in rule.msg) { // ищем первую сработавшую ошибку
+    if (rule.el.validity[k]) { key = k; break; }
+  }
+  span.textContent = key ? rule.msg[key] : "";
+  rule.el.classList.toggle("invalid", key !== null);
+  return key === null; // true, если поле заполнено верно
+}
+
+// Ключевые навыки: отмечено минимум три флажка
+function checkSkills() {
+  var boxes = form.elements.skills; // коллекция флажков группы
+  var chosen = 0, i;
+  for (i = 0; i < boxes.length; i++) {
+    if (boxes[i].checked) chosen++;
+  }
+  document.getElementById("err-skills").textContent = chosen < 3
+    ? "Отметьте минимум три навыка (сейчас выбрано: " + chosen + ")."
+    : "";
+  document.getElementById("skillsBox").classList.toggle("invalid", chosen < 3);
+  return chosen >= 3;
+}
+
+// Резюме: поле необязательное, но если файл выбран — проверяем формат и размер
+function checkResume() {
+  var el = form.elements.resume; // input type="file"
+  var file = el.files && el.files[0];
+  var problem = "";
+  if (file) {
+    if (!/\.(pdf|doc)$/i.test(file.name)) {
+      problem = "Резюме принимается только в формате PDF или DOC.";
+    } else if (file.size > 5 * 1024 * 1024) { // 5 МБ = 5 * 1024 * 1024 байт
+      problem = "Файл слишком большой: разрешено до 5 МБ.";
+    }
+  }
+  document.getElementById("err-resume").textContent = problem;
+  el.classList.toggle("invalid", problem !== "");
+  return problem === "";
+}
+
+// Список выбранных навыков — для подтверждения при успехе
+function selectedSkills() {
+  var boxes = form.elements.skills, names = [];
+  for (var i = 0; i < boxes.length; i++) {
+    if (boxes[i].checked) names.push(boxes[i].value);
+  }
+  return names;
+}
+
+// Сводка ошибок: собираем все непустые сообщения со всей формы в один список
+function showSummary() {
+  var spans = document.querySelectorAll("#fullReply .error");
+  var list = document.getElementById("summaryList");
+  list.textContent = "";
+  for (var i = 0; i < spans.length; i++) {
+    if (spans[i].textContent) {
+      var li = document.createElement("li");
+      li.textContent = spans[i].textContent;
+      list.appendChild(li);
+    }
+  }
+  document.getElementById("summary").style.display =
+    list.children.length ? "block" : "none";
+}
+
+// Добавление строки в блок подтверждения (текст — через textContent)
+function addLine(box, text) {
+  var p = document.createElement("p");
+  p.textContent = text;
+  box.appendChild(p);
+}
+
+// Подтверждение при успехе — с данными анкеты
+function showSuccess() {
+  var box = document.getElementById("success");
+  box.textContent = "";
+  addLine(box, "Анкета соискателя принята!");
+  addLine(box, "ФИО: " + form.elements.fio.value.trim());
+  addLine(box, "E-mail: " + form.elements.email.value.trim());
+  addLine(box, "Телефон: " + form.elements.phone.value.trim());
+  if (form.elements.city.value.trim()) {
+    addLine(box, "Город: " + form.elements.city.value.trim());
+  }
+  addLine(box, "Желаемая зарплата: " + form.elements.salary.value + " ₽ в месяц");
+  addLine(box, "Навыки: " + selectedSkills().join(", "));
+  var file = form.elements.resume.files[0];
+  if (file) addLine(box, "Резюме: " + file.name);
+  box.style.display = "block";
+}
+
+// Счётчик символов мотивационного письма (лимит совпадает с maxlength)
+var LETTER_LIMIT = 1000;
+form.elements.letter.addEventListener("input", function () {
+  document.getElementById("counter").textContent =
+    "Осталось символов: " + (LETTER_LIMIT - form.elements.letter.value.length);
+});
+
+// Обработка отправки: проверяем все поля, навыки, файл —
+// и либо показываем сводку ошибок, либо подтверждение с данными
+form.addEventListener("submit", function (event) {
+  event.preventDefault(); // отменяем реальную отправку на сервер
+  var ok = true;
+  for (var i = 0; i < rules.length; i++) {
+    if (!checkField(rules[i])) ok = false;
+  }
+  if (!checkSkills()) ok = false;
+  if (!checkResume()) ok = false;
+  showSummary(); // скрывается сама, если ошибок не осталось
+  if (ok) {
+    showSuccess();
+  } else {
+    document.getElementById("success").style.display = "none";
+  }
+});
+</script>
+</body>
+</html>

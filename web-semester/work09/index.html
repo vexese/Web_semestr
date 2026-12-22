@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вариант 7 — HTML-формы и валидация данных: «Работа рядом»</title>
+<style>
+body { font-family: Arial, sans-serif; background: #eef1f5; margin: 0; padding: 24px; }
+.card { background: #fff; border-radius: 10px; padding: 24px 28px;
+        max-width: 620px; margin: 0 auto; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+h1 { font-size: 20px; margin: 0 0 6px; }
+.sub { color: #445566; font-size: 13.5px; margin: 0 0 18px; }
+.menu { list-style: none; margin: 0; padding: 0; }
+.menu li { border: 1px solid #d5dae1; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+.menu a { color: #1a73e8; font-size: 15px; font-weight: bold; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+.menu span { display: block; color: #66707a; font-size: 13px; margin-top: 4px; }
+.author { color: #66707a; font-size: 13px; margin: 18px 0 0; text-align: right; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>HTML-формы и валидация данных</h1>
+  <p class="sub">Практическая работа, вариант 7 — кадровый портал «Работа рядом».
+     Три формы нарастающей сложности; реальная отправка отменяется
+     (preventDefault), все проверки выполняются в браузере.</p>
+
+  <ul class="menu">
+    <li>
+      <a href="variant_7_simple.html">Простая форма — подписка на вакансии</a>
+      <span>4 поля: имя, e-mail, сфера деятельности, согласие.
+            Проверки: required, minlength, type="email".</span>
+    </li>
+    <li>
+      <a href="variant_7_medium.html">Средняя форма — быстрый отклик на вакансию</a>
+      <span>6 полей: телефон с pattern, select, radio-группа «опыт»,
+            textarea с minlength 50.</span>
+    </li>
+    <li>
+      <a href="variant_7_complex.html">Сложная форма — полный отклик с портфолио</a>
+      <span>12 полей: date с ограничением max, datalist, number с шагом 50,
+            два url-поля, file с проверкой PDF/DOC и 5 МБ, минимум три навыка,
+            счётчик символов, сводка ошибок.</span>
+    </li>
+  </ul>
+
+  <p class="author">Пушкарев Е. А., группа ИСТ-38</p>
+</div>
+</body>
+</html>

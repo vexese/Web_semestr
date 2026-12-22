@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Школьная столовая — учебное меню</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Школьная столовая</h1>
+      <nav aria-label="Основная навигация">
+        <ul class="menu">
+          <li><a href="#about">О столовой</a></li>
+          <li><a href="#dishes">Блюда недели</a></li>
+          <li><a href="#price">Меню и цены</a></li>
+          <li><a href="#order">Заказ обеда</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about">
+      <h2>О столовой</h2>
+      <p class="intro">Школьная столовая каждый день готовит горячие завтраки
+        и обеды для учеников младших и старших классов. Меню составляется
+        на неделю вперед и учитывает нормы школьного питания. Все блюда
+        готовятся из свежих продуктов без полуфабрикатов.</p>
+      <p>Повара столовой стараются, чтобы обед был не только полезным,
+        но и вкусным: в меню есть супы, горячие блюда, салаты и десерты.
+        Для учеников с пищевыми ограничениями подбираются отдельные
+        варианты блюд, о которых можно спросить у дежурного повара.
+        Ежедневно выбирается одно рекомендуемое блюдо дня, отмеченное
+        в таблице меню.</p>
+      <h3>Принципы нашего меню</h3>
+      <ul class="features">
+        <li>Горячий обед из трёх блюд каждый учебный день</li>
+        <li>Свежие продукты и ежедневная поставка овощей</li>
+        <li>Щадящие режимы приготовления: варка и запекание</li>
+        <li>Доступные цены, утверждённые школьным меню</li>
+      </ul>
+    </section>
+
+    <section id="dishes">
+      <h2>Блюда недели</h2>
+      <p>Три блюда, которые ученики выбирают чаще всего: первое,
+        второе и десерт. Подпись под каждым фото подсказывает,
+        в какой день это блюдо особенно удобно взять на обед.</p>
+      <div class="cards">
+        <article class="card">
+          <figure>
+            <img class="card__image" src="images/photo-1.jpg"
+                 alt="Тарелка борща со сметаной и свежей зеленью на подносе">
+            <figcaption>Фото 1. Борщ по-домашнему — понедельник</figcaption>
+          </figure>
+          <h3>Борщ со сметаной</h3>
+          <p>Наваристый суп на говяжьем бульоне со свежей капустой,
+            свёклой и зеленью. Подаётся со сметаной и кусочком хлеба.</p>
+        </article>
+        <article class="card">
+          <figure>
+            <img class="card__image" src="images/photo-2.jpg"
+                 alt="Куриная котлета с картофельным пюре и огурцом на тарелке">
+            <figcaption>Фото 2. Котлета с пюре — среда</figcaption>
+          </figure>
+          <h3>Котлета с пюре</h3>
+          <p>Нежная куриная котлета, приготовленная на пару, с картофельным
+            пюре и свежим огурцом. Самое сытное горячее блюдо недели.</p>
+        </article>
+        <article class="card">
+          <figure>
+            <img class="card__image" src="images/photo-3.jpg"
+                 alt="Сырники со сметаной и ягодным вареньем на тарелке">
+            <figcaption>Фото 3. Сырники — пятница</figcaption>
+          </figure>
+          <h3>Сырники со сметаной</h3>
+          <p>Творожные сырники с хрустящей корочкой, сметаной и ягодным
+            вареньем. Любимый десерт, с которым хорошо завершить неделю.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="price">
+      <h2>Меню и цены</h2>
+      <p>Полный список блюд на учебную неделю приведён в таблице ниже.
+        Числовые колонки массы и цены выровнены по правому краю,
+        чтобы суммы было удобно сравнивать.</p>
+      <div class="table-scroll" tabindex="0" role="region"
+           aria-label="Таблица меню и цен">
+        <table>
+          <caption>Учебные данные: меню школьной столовой на неделю</caption>
+          <thead>
+            <tr>
+              <th scope="col">Блюдо</th>
+              <th scope="col">Категория</th>
+              <th scope="col">Масса, г</th>
+              <th scope="col">Цена, руб.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Борщ со сметаной</td>
+              <td>Первое блюдо</td>
+              <td class="number">300</td>
+              <td class="number">65</td>
+            </tr>
+            <tr>
+              <td>Каша овсяная с ягодами</td>
+              <td>Завтрак</td>
+              <td class="number">250</td>
+              <td class="number">40</td>
+            </tr>
+            <tr class="recommended">
+              <td>Котлета с пюре <span class="mark">Рекомендуем</span></td>
+              <td>Второе блюдо</td>
+              <td class="number">320</td>
+              <td class="number">95</td>
+            </tr>
+            <tr>
+              <td>Салат «Витаминный»</td>
+              <td>Салат</td>
+              <td class="number">120</td>
+              <td class="number">45</td>
+            </tr>
+            <tr>
+              <td>Сырники со сметаной</td>
+              <td>Десерт</td>
+              <td class="number">180</td>
+              <td class="number">55</td>
+            </tr>
+            <tr>
+              <td>Компот из сухофруктов</td>
+              <td>Напиток</td>
+              <td class="number">200</td>
+              <td class="number">25</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="order">
+      <h2>Учебная форма заказа обеда</h2>
+      <p id="form-note">Демонстрация оформления формы. Данные не отправляются
+        и не сохраняются: заявка обрабатывается только в учебных целях.</p>
+      <form class="contact-form" aria-describedby="form-note">
+        <div class="field">
+          <label for="student-name">Имя ученика</label>
+          <input id="student-name" name="student-name"
+                 type="text" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Электронная почта</label>
+          <input id="email" name="email" type="email"
+                 autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="dish">Выбор блюда из карточек</label>
+          <select id="dish" name="dish">
+            <option>Борщ со сметаной</option>
+            <option>Котлета с пюре</option>
+            <option>Сырники со сметаной</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="comment">Комментарий</label>
+          <textarea id="comment" name="comment" rows="3"
+                    placeholder="Например: без сметаны, пожалуйста"></textarea>
+        </div>
+        <button class="button" type="button">
+          Демонстрационная кнопка
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>Учебный проект «Школьная столовая», вариант 7. Данные меню —
+      учебные, форма не отправляет сведения на сервер.</p>
+  </footer>
+</body>
+</html>

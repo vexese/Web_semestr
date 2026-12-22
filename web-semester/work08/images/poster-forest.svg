@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+  <defs>
+    <linearGradient id="psky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7ecd6"/>
+      <stop offset="1" stop-color="#c4d3b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#psky)"/>
+  <!-- дальние холмы -->
+  <polygon points="0,240 130,170 260,240" fill="#a8b896"/>
+  <polygon points="200,240 340,150 480,240" fill="#98ac86"/>
+  <!-- ели -->
+  <polygon points="90,240 130,120 170,240" fill="#3e5243"/>
+  <polygon points="150,240 200,90 250,240" fill="#35483c"/>
+  <polygon points="420,240 470,100 520,240" fill="#3e5243"/>
+  <polygon points="480,240 530,130 580,240" fill="#35483c"/>
+  <!-- река -->
+  <path d="M0 300 Q150 270 300 300 T600 300 V420 H0 Z" fill="#7f9db0"/>
+  <path d="M60 340 Q200 320 340 340 T600 336" fill="none" stroke="#a9c3cf" stroke-width="8" stroke-linecap="round"/>
+  <!-- лодка -->
+  <path d="M280 368 Q310 384 340 368 L332 360 H288 Z" fill="#5a4636"/>
+  <line x1="310" y1="360" x2="310" y2="330" stroke="#5a4636" stroke-width="4"/>
+  <polygon points="310,330 336,344 310,344" fill="#c9a227"/>
+  <!-- берег с домиком лесника -->
+  <rect x="40" y="356" width="120" height="10" fill="#6a5140"/>
+  <rect x="60" y="356" width="10" height="20" fill="#5a4636"/>
+  <rect x="52" y="340" width="26" height="18" fill="#8a4a2b"/>
+  <polygon points="48,340 65,326 82,340" fill="#5a4636"/>
+</svg>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Краеведческий музей «Наследие»</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="#top">НАСЛЕДИЕ</a>
+      <button class="burger" type="button">Меню</button>
+      <nav class="main-nav" aria-label="Основное меню">
+        <a class="main-nav__link" href="#exhibitions">Выставки</a>
+        <a class="main-nav__link" href="#tickets">Билеты</a>
+        <a class="main-nav__link" href="#directions">Как добраться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__inner">
+        <p class="hero__tag">Главная выставка сезона</p>
+        <h1 class="hero__title">«Купеческий торговый город»</h1>
+        <p class="hero__text">Как ярмарки, лавки и торговые ряды строили
+          благосостояние города: товары, документы, личные вещи купцов
+          и интерьеры лавок, собранные из фондов музея.</p>
+        <a class="btn" href="#tickets">Посмотреть билеты</a>
+        <p class="hero__dates">14 января — 30 марта</p>
+      </div>
+    </section>
+
+    <section id="exhibitions" class="section">
+      <div class="container">
+        <h2 class="section__title">Действующие выставки</h2>
+        <div class="cards">
+          <article class="card">
+            <img class="card__poster"
+                 src="images/poster-merchant.svg"
+                 alt="Постер выставки «Купеческий торговый город»: торговые ряды с аркадой">
+            <h3 class="card__title">«Купеческий торговый город»</h3>
+            <p class="card__dates">14 января — 30 марта</p>
+            <p class="card__desc">Торговые ряды, ярмарочные ведомости и купеческие
+               портреты. Отдельный зал рассказывает о весовых поверках и ценах
+               на ярмарках XIX века.</p>
+          </article>
+
+          <article class="card">
+            <img class="card__poster"
+                 src="images/poster-forest.svg"
+                 alt="Постер выставки «Лесные промыслы края»: ели над рекой и лодка">
+            <h3 class="card__title">«Лесные промыслы края»</h3>
+            <p class="card__dates">2 февраля — 20 апреля</p>
+            <p class="card__desc">Инструменты смолокуров и охотников, карта лесных
+               угодий и лодка-долблёнка. К выставке подготовлены аудиозаметки
+               старожилов.</p>
+          </article>
+
+          <article class="card">
+            <img class="card__poster"
+                 src="images/poster-photo.svg"
+                 alt="Постер выставки «Город в старой фотографии»: старые снимки и фотоаппарат">
+            <h3 class="card__title">«Город в старой фотографии»</h3>
+            <p class="card__dates">1 февраля — 15 мая</p>
+            <p class="card__desc">Больше сотни снимков конца XIX — начала XX века:
+               улицы, гостиную дворы, первые гимназии. Рядом с каждым кадром —
+               современный вид того же места.</p>
+          </article>
+
+          <article class="card card--wide">
+            <div class="card__body">
+              <div class="card__photo">
+                <img class="card__img"
+                     src="images/exhibit-shutter.svg"
+                     alt="Резной наличник дома купца Белова с растительным орнаментом">
+              </div>
+              <div class="card__info">
+                <h3 class="card__title">Экспонат недели — резной наличник</h3>
+                <p class="card__dates">В экспозиции до 2 февраля</p>
+                <p class="card__desc">Наличник окна дома купца Белова, 1889 год.
+                   Сквозная резьба с растительным орнаментом сохранилась без
+                   потерь: наличник сняли при реставрации и передали в музей.
+                   Рядом — фотографии дома до и после реставрации.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tickets" class="section">
+      <div class="container">
+        <h2 class="section__title">Билеты</h2>
+        <div class="prices">
+          <article class="price">
+            <h3 class="price__name">Взрослый</h3>
+            <p class="price__value">200 ₽</p>
+            <p class="price__note">Все действующие выставки и экспонат недели.</p>
+          </article>
+          <article class="price">
+            <h3 class="price__name">Льготный</h3>
+            <p class="price__value">100 ₽</p>
+            <p class="price__note">Студенты, пенсионеры и школьники при предъявлении
+               документа.</p>
+          </article>
+          <article class="price">
+            <h3 class="price__name">Семейный</h3>
+            <p class="price__value">450 ₽</p>
+            <p class="price__note">Двое взрослых и дети до 18 лет из одной семьи.</p>
+          </article>
+        </div>
+        <p class="tickets__note">Дети до семи лет посещают музей бесплатно.
+           Экскурсия — по предварительной записи, фотосъёмка без вспышки
+           разрешена.</p>
+      </div>
+    </section>
+
+    <section id="hours" class="section">
+      <div class="container">
+        <h2 class="section__title">Часы работы</h2>
+        <div class="hours__table">
+          <div class="hours__head">
+            <span>День</span>
+            <span>Время</span>
+          </div>
+          <div class="hours__row">
+            <span class="hours__day">Вторник — пятница</span>
+            <span class="hours__time">10:00 — 18:00</span>
+          </div>
+          <div class="hours__row">
+            <span class="hours__day">Суббота</span>
+            <span class="hours__time">10:00 — 20:00</span>
+          </div>
+          <div class="hours__row">
+            <span class="hours__day">Воскресенье</span>
+            <span class="hours__time">10:00 — 17:00</span>
+          </div>
+          <div class="hours__row">
+            <span class="hours__day">Понедельник</span>
+            <span class="hours__time">Закрыто — санитарный день</span>
+          </div>
+        </div>
+        <p class="hours__note">Касса прекращает продажу билетов за 30 минут
+           до закрытия музея.</p>
+      </div>
+    </section>
+
+    <section id="directions" class="section">
+      <div class="container directions__inner">
+        <div class="directions__map">
+          <img src="images/map.svg"
+               alt="Схема проезда: музей «Наследие» на углу Музейной и Соборной улиц">
+        </div>
+        <div class="directions__text">
+          <h2 class="section__title">Как добраться</h2>
+          <p>Адрес: ул. Музейная, 12 — угол с Соборной улицей, вход со стороны
+             сквера.</p>
+          <ul>
+            <li>автобусы 3 и 7, троллейбус 2 — до остановки «Исторический
+                центр»;</li>
+            <li>от автостанции — 10 минут пешком по Соборной улице;</li>
+            <li>бесплатная парковка за зданием музея.</li>
+          </ul>
+          <p>Вход оборудован пандусом; коляску можно оставить у гардероба.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__col">
+        <span class="site-footer__name">Краеведческий музей «Наследие»</span>
+        <span>ул. Музейная, 12</span>
+      </div>
+      <div class="site-footer__col">
+        <span>Вторник — воскресенье, 10:00 — 18:00</span>
+        <span>Понедельник — закрыто</span>
+      </div>
+      <div class="site-footer__col">
+        <span>+7 (800) 000-00-00</span>
+        <span>nasledie-museum.ru</span>
+      </div>
+    </div>
+    <div class="container site-footer__copy">© 2026 Краеведческий музей
+       «Наследие». Учебный проект по адаптивной вёрстке.</div>
+  </footer>
+</body>
+</html>

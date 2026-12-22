@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вариант 7 — подписка на вакансии (простая форма)</title>
+<style>
+body { font-family: Arial, sans-serif; background: #eef1f5; margin: 0; padding: 24px; }
+.card { background: #fff; border-radius: 10px; padding: 24px 28px;
+        max-width: 540px; margin: 0 auto; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+h1 { font-size: 20px; margin: 0 0 6px; }
+.sub { color: #445566; font-size: 13.5px; margin: 0 0 10px; }
+.hint { color: #66707a; font-size: 13px; margin: 0 0 14px; }
+.crumbs { font-size: 13px; margin: 0 0 12px; }
+.crumbs a { color: #1a73e8; text-decoration: none; }
+label { display: block; font-size: 14px; margin: 12px 0 4px; font-weight: bold; }
+.req::after { content: " *"; color: #d93025; }
+input, textarea { width: 100%; box-sizing: border-box; padding: 9px 10px;
+                  font-size: 14px; border: 1px solid #c6ccd4; border-radius: 6px; }
+input:focus, textarea:focus { outline: none; border-color: #1a73e8; }
+.invalid { border-color: #d93025 !important; background: #fdf3f2; }
+.error { color: #d93025; font-size: 12.5px; display: block; margin-top: 3px; }
+.agree { display: flex; gap: 8px; align-items: flex-start;
+         font-size: 13.5px; margin: 14px 0 0; font-weight: normal; }
+.agree input { width: auto; margin-top: 2px; }
+button { margin-top: 14px; background: #1a73e8; color: #fff; border: 0;
+         border-radius: 6px; padding: 10px 24px; font-size: 14px; cursor: pointer; }
+button:hover { background: #1765cc; }
+.success { margin-top: 14px; background: #e6f4ea; color: #137333;
+           border: 1px solid #b7dfc2; border-radius: 6px;
+           padding: 12px 14px; font-size: 14px; display: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <p class="crumbs"><a href="index.html">&larr; Меню работ</a></p>
+  <h1>Подписка на вакансии</h1>
+  <p class="sub">Кадровый портал «Работа рядом». Уведомления о новых вакансиях
+     выбранной сферы — простая форма.</p>
+  <p class="hint">Поля, отмеченные звёздочкой *, обязательны для заполнения.</p>
+
+  <form id="subscribe" novalidate>
+    <label class="req" for="userName">Имя</label>
+    <input id="userName" name="userName" type="text" required minlength="2"
+           placeholder="Иванов Иван" title="Как к вам обращаться в письмах">
+    <span class="error" id="err-userName"></span>
+
+    <label class="req" for="email">Электронная почта</label>
+    <input id="email" name="email" type="email" required
+           placeholder="ivanov@example.ru" title="На этот адрес будут приходить вакансии">
+    <span class="error" id="err-email"></span>
+
+    <label class="req" for="sphere">Сфера деятельности</label>
+    <input id="sphere" name="sphere" type="text" required
+           placeholder="Например: IT, продажи, медицина"
+           title="Напишите сферу, вакансии которой вам интересны">
+    <span class="error" id="err-sphere"></span>
+
+    <label class="agree req">
+      <input type="checkbox" id="agree" name="agree" required>
+      Согласен получать письма с новыми вакансиями
+    </label>
+    <span class="error" id="err-agree"></span>
+
+    <button type="submit">Подписаться</button>
+    <div class="success" id="success"></div>
+  </form>
+</div>
+
+<script>
+"use strict";
+// Объект form даёт доступ к полям по значению атрибута name
+var form = document.getElementById("subscribe");
+
+// Правила проверки: поле, идентификатор строки-сообщения и тексты ошибок
+var rules = [
+  { el: form.elements.userName, err: "err-userName",
+    msg: { valueMissing: "Введите имя.",
+           tooShort: "Имя не может быть короче 2 символов." } },
+  { el: form.elements.email, err: "err-email",
+    msg: { valueMissing: "Укажите e-mail для рассылки.",
+           typeMismatch: "Неверный формат e-mail, пример: ivanov@example.ru." } },
+  { el: form.elements.sphere, err: "err-sphere",
+    msg: { valueMissing: "Напишите сферу деятельности, например «IT» или «Продажи»." } },
+  { el: form.elements.agree, err: "err-agree",
+    msg: { valueMissing: "Без согласия мы не сможем присылать вам письма." } }
+];
+
+// Проверка одного поля: показать текст ошибки или очистить строку
+function checkField(rule) {
+  var span = document.getElementById(rule.err);
+  var key = null, k;
+  for (k in rule.msg) { // ищем первую сработавшую ошибку
+    if (rule.el.validity[k]) { key = k; break; }
+  }
+  span.textContent = key ? rule.msg[key] : "";
+  rule.el.classList.toggle("invalid", key !== null);
+  return key === null; // true, если поле заполнено верно
+}
+
+// Обработка отправки формы: отправка отменяется, ошибки показываются,
+// при успехе выводится подтверждение с данными подписки
+form.addEventListener("submit", function (event) {
+  event.preventDefault(); // отменяем реальную отправку на сервер
+  var ok = true;
+  for (var i = 0; i < rules.length; i++) {
+    if (!checkField(rules[i])) ok = false;
+  }
+  var success = document.getElementById("success");
+  if (ok) {
+    success.textContent = "Заявка принята! Письма о вакансиях из сферы «" +
+      form.elements.sphere.value.trim() + "» будут приходить на " +
+      form.elements.email.value.trim() + ".";
+  }
+  success.style.display = ok ? "block" : "none";
+});
+</script>
+</body>
+</html>
